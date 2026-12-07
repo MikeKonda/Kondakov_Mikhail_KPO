@@ -1,3 +1,9 @@
 __pycache__/
-.pytest_cache/
 *.pyc
+.pytest_cache/
+
+store_service/storage/
+analyze_service/db.json
+
+.DS_Store
+Thumbs.db
