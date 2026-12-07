@@ -1,0 +1,32 @@
+services:
+  store_service:
+    build: ./store_service
+    command: uvicorn main:app --host 0.0.0.0 --port 8001
+    volumes:
+      - ./store_service/storage:/app/storage
+    networks:
+      - vshbuild-net
+
+  analyze_service:
+    build: ./analyze_service
+    command: uvicorn main:app --host 0.0.0.0 --port 8000
+    volumes:
+      - ./analyze_service:/app
+    depends_on:
+      - store_service
+    networks:
+      - vshbuild-net
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "8000:8000"
+    depends_on:
+      - store_service
+      - analyze_service
+    networks:
+      - vshbuild-net
+
+networks:
+  vshbuild-net:
+    driver: bridge
